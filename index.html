@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="doc-title">ShopConnect - Digital Profile</title>
+    <meta id="doc-description" name="description" content="Digital business profile and instant contact card.">
+    
+    <style>
+        /* ==========================================
+           1. CSS VARIABLES & SYSTEM RESET
+           ========================================== */
+        :root {
+            --primary: #155EEF;
+            --primary-hover: #004EEB;
+            --primary-light: #EFF4FF;
+            --primary-border: #D1E0FF;
+            --bg-main: #F4F8FF;
+            --card-bg: #FFFFFF;
+            --text-dark: #14213D;
+            --text-muted: #475467;
+            --text-light: #667085;
+            
+            --radius-xl: 24px;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            
+            --shadow-subtle: 0 4px 20px rgba(21, 94, 239, 0.04);
+            --shadow-card: 0 10px 30px rgba(21, 94, 239, 0.08);
+            --shadow-hover: 0 14px 35px rgba(21, 94, 239, 0.15);
+            
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-main);
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ==========================================
+           2. LAYOUT & CONTAINERS
+           ========================================== */
+        .app-container {
+            width: 100%;
+            max-width: 620px;
+            margin: 0 auto;
+            padding: 0 16px 40px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* ==========================================
+           3. BRANDING NAVBAR
+           ========================================== */
+        .sc-navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(21, 94, 239, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 0;
+            margin-bottom: 8px;
+        }
+
+        .sc-navbar-inner {
+            max-width: 620px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sc-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .sc-logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            box-shadow: 0 4px 10px rgba(21, 94, 239, 0.25);
+        }
+
+        .sc-brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sc-brand-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.3px;
+            line-height: 1.1;
+        }
+
+        .sc-brand-tagline {
+            font-size: 0.72rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* ==========================================
+           4. SHOP PROFILE HERO CARD
+           ========================================== */
+        .profile-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: 36px 24px 28px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(21, 94, 239, 0.08);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary) 0%, #528BFF 100%);
+        }
+
+        .shop-avatar {
+            width: 88px;
+            height: 88px;
+            background: linear-gradient(135deg, var(--primary) 0%, #004EEB 100%);
+            color: #FFFFFF;
+            font-size: 2.2rem;
+            font-weight: 800;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 8px 24px rgba(21, 94, 239, 0.25);
+            border: 4px solid #FFFFFF;
+            letter-spacing: 1px;
+        }
+
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--primary-border);
+        }
+
+        .shop-name {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .owner-tag {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .owner-name {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .shop-description {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--bg-main);
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            border: 1px dashed rgba(21, 94, 239, 0.2);
+        }
+
+        /* ==========================================
+           5. ACTION BUTTONS (CTA CARDS)
+           ========================================== */
+        .actions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .cta-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card-bg);
+            padding: 16px 20px;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            box-shadow: var(--shadow-subtle);
+            border: 1.5px solid rgba(21, 94, 239, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .cta-content-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .cta-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .cta-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .cta-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .cta-subtitle {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .cta-arrow {
+            color: var(--primary);
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .cta-card:hover .cta-arrow {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+
+        /* Specific CTA Styling */
+        /* WhatsApp - Hero CTA */
+        .cta-whatsapp {
+            background: linear-gradient(135deg, #155EEF 0%, #004EEB 100%);
+            border: none;
+            color: #FFFFFF;
+        }
+
+        .cta-whatsapp .cta-title {
+            color: #FFFFFF;
+        }
+
+        .cta-whatsapp .cta-subtitle {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .cta-whatsapp .cta-icon-wrapper {
+            background: rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+        }
+
+        .cta-whatsapp .cta-arrow {
+            color: #FFFFFF;
+            opacity: 0.9;
+        }
+
+        .cta-whatsapp:hover {
+            border: none;
+            box-shadow: 0 12px 30px rgba(21, 94, 239, 0.35);
+        }
+
+        /* Instagram */
+        .cta-instagram .cta-icon-wrapper {
+            background: #EFF4FF;
+            color: #155EEF;
+        }
+
+        /* Google Review */
+        .cta-google .cta-icon-wrapper {
+            background: #EFF4FF;
+            color: #155EEF;
+        }
+
+        /* Disabled CTA state */
+        .cta-card.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+            filter: grayscale(1);
+        }
+
+        /* ==========================================
+           6. SHOP INFORMATION SECTION
+           ========================================== */
+        .info-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(21, 94, 239, 0.08);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .info-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-header-icon {
+            color: var(--primary);
+        }
+
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .info-item-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .info-item-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-top: 2px;
+        }
+
+        .info-value a {
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .info-value a:hover {
+            color: var(--primary);
+        }
+
+        /* ==========================================
+           7. FOOTER
+           ========================================== */
+        .sc-footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 24px 0 12px 0;
+            width: 100%;
+        }
+
+        .sc-footer-text {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .sc-footer-link {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* ==========================================
+           8. ANIMATIONS & RESPONSIVE DESIGN
+           ========================================== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .app-container {
+                padding: 0 12px 30px 12px;
+                gap: 18px;
+            }
+
+            .profile-card {
+                padding: 28px 16px 20px 16px;
+            }
+
+            .shop-avatar {
+                width: 76px;
+                height: 76px;
+                font-size: 1.9rem;
+            }
+
+            .shop-name {
+                font-size: 1.55rem;
+            }
+
+            .cta-card {
+                padding: 14px 16px;
+            }
+
+            .cta-icon-wrapper {
+                width: 42px;
+                height: 42px;
+            }
+
+            .cta-title {
+                font-size: 0.98rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="sc-navbar">
+        <div class="sc-navbar-inner">
+            <a href="#" class="sc-brand" aria-label="ShopConnect Home">
+                <div class="sc-logo-icon">
+                    <!-- Minimalist 'S' Icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6C18 6 15.5 4 12 4C8.5 4 6 6 6 9C6 13 18 11 18 15C18 18 15.5 20 12 20C8.5 20 6 18 6 18"></path>
+                    </svg>
+                </div>
+                <div class="sc-brand-text">
+                    <span class="sc-brand-name">ShopConnect</span>
+                    <span class="sc-brand-tagline">Your Shop, One Tap Away.</span>
+                </div>
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="app-container">
+
+        <!-- SHOP PROFILE HERO CARD -->
+        <section class="profile-card">
+            <div class="shop-avatar" id="shop-avatar">RF</div>
+            <div class="welcome-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Verified Business
+            </div>
+            <h1 class="shop-name" id="shop-name">Royal Fashion Store</h1>
+            <p class="owner-tag">Owned & Managed by <span class="owner-name" id="owner-name">Kishan Tiwari</span></p>
+            <p class="shop-description" id="shop-description">
+                "Your style, our priority. Connect with us and explore our latest collection."
+            </p>
+        </section>
+
+        <!-- ACTION BUTTONS SECTION -->
+        <section class="actions-container" aria-label="Quick Actions">
+            
+            <!-- WhatsApp Button -->
+            <a href="#" id="btn-whatsapp" class="cta-card cta-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+                <div class="cta-content-group">
+                    <div class="cta-icon-wrapper">
+                        <!-- WhatsApp SVG Icon -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                    </div>
+                    <div class="cta-text">
+                        <span class="cta-title">Chat on WhatsApp</span>
+                        <span class="cta-subtitle">Message the shop directly</span>
+                    </div>
+                </div>
+                <div class="cta-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
+            </a>
+
+            <!-- Instagram Button -->
+            <a href="#" id="btn-instagram" class="cta-card cta-instagram" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
+                <div class="cta-content-group">
+                    <div class="cta-icon-wrapper">
+                        <!-- Instagram SVG Icon -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </div>
+                    <div class="cta-text">
+                        <span class="cta-title">Follow us on Instagram</span>
+                        <span class="cta-subtitle">Explore our latest updates and offers</span>
+                    </div>
+                </div>
+                <div class="cta-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
+            </a>
+
+            <!-- Google Review Button -->
+            <a href="#" id="btn-google" class="cta-card cta-google" target="_blank" rel="noopener noreferrer" aria-label="Rate us on Google">
+                <div class="cta-content-group">
+                    <div class="cta-icon-wrapper">
+                        <!-- Star / Google SVG Icon -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <div class="cta-text">
+                        <span class="cta-title">Rate us on Google</span>
+                        <span class="cta-subtitle">Your review means a lot to us</span>
+                    </div>
+                </div>
+                <div class="cta-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
+            </a>
+
+        </section>
+
+        <!-- SHOP INFORMATION SECTION -->
+        <section class="info-card">
+            <h2 class="info-header">
+                <svg class="info-header-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                Shop Details & Contact
+            </h2>
+            <div class="info-grid">
+                
+                <!-- Phone -->
+                <div class="info-item">
+                    <div class="info-item-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                    </div>
+                    <div class="info-item-content">
+                        <span class="info-label">Phone Number</span>
+                        <span class="info-value"><a href="#" id="info-phone-link">+91 98765 43210</a></span>
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="info-item">
+                    <div class="info-item-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div class="info-item-content">
+                        <span class="info-label">Address</span>
+                        <span class="info-value" id="info-address">Bhopal, Madhya Pradesh</span>
+                    </div>
+                </div>
+
+                <!-- Business Hours -->
+                <div class="info-item">
+                    <div class="info-item-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="info-item-content">
+                        <span class="info-label">Business Hours</span>
+                        <span class="info-value" id="info-hours">10:00 AM - 9:00 PM</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="sc-footer">
+            <p class="sc-footer-text">
+                Made with care using <a href="#" class="sc-footer-link">ShopConnect</a>
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- ==========================================
+       9. JAVASCRIPT SHOP CONFIGURATION & RENDER
+       ========================================== -->
+    <script>
+        /**
+         * =================================================================
+         * SHOPCONNECT - MASTER SHOP CONFIGURATION
+         * =================================================================
+         * Edit ONLY the values in this object to customize the website.
+         * Do not edit HTML structure manually unless required.
+         */
+        const SHOP_DETAILS = {
+            // Main Shop Info
+            shopName: "Royal Fashion Store",
+            ownerName: "Kishan Tiwari",
+            logoText: "RF", // 2-3 Letters for Avatar Badge
+            description: "Your style, our priority. Connect with us and explore our latest collection.",
+
+            // WhatsApp Details
+            // IMPORTANT: Enter WhatsApp number in international format WITHOUT '+' or spaces.
+            // Example for India: "919876543210", for US: "14155552671"
+            whatsappNumber: "916265341870", 
+            whatsappPredefinedMessage: "Hello! I visited your digital profile and would like to inquire about your products.",
+
+            // Social & Review Links
+            instagramUrl: "https://www.instagram.com/styofff/?hl=en", 
+            googleReviewUrl: "https://g.page/r/your-google-review-link/review", // Use actual Google Review link
+
+            // Display Contact Info
+            phoneDisplay: "+91 6265341870",
+            address: "Main Market, Bhopal, Madhya Pradesh",
+            businessHours: "10:00 AM - 9:00 PM (Mon - Sat)"
+        };
+
+        /**
+         * APPLICATION CONTROLLER
+         * Populates DOM elements dynamically from SHOP_DETAILS config
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderShopProfile();
+        });
+
+        function renderShopProfile() {
+            try {
+                // 1. Dynamic Document Metadata
+                document.title = `${SHOP_DETAILS.shopName} | ShopConnect Profile`;
+                const metaDesc = document.getElementById('doc-description');
+                if (metaDesc) {
+                    metaDesc.setAttribute('content', `${SHOP_DETAILS.shopName} - Owned by ${SHOP_DETAILS.ownerName}. ${SHOP_DETAILS.description}`);
+                }
+
+                // 2. Render Shop Avatar & Hero Section
+                const avatarElem = document.getElementById('shop-avatar');
+                if (avatarElem) avatarElem.textContent = SHOP_DETAILS.logoText || getInitials(SHOP_DETAILS.shopName);
+
+                const shopNameElem = document.getElementById('shop-name');
+                if (shopNameElem) shopNameElem.textContent = SHOP_DETAILS.shopName || "Our Shop";
+
+                const ownerNameElem = document.getElementById('owner-name');
+                if (ownerNameElem) ownerNameElem.textContent = SHOP_DETAILS.ownerName || "Business Owner";
+
+                const descElem = document.getElementById('shop-description');
+                if (descElem) descElem.textContent = SHOP_DETAILS.description ? `"${SHOP_DETAILS.description}"` : "";
+
+                // 3. Render WhatsApp Button
+                const waBtn = document.getElementById('btn-whatsapp');
+                if (waBtn) {
+                    const cleanPhone = (SHOP_DETAILS.whatsappNumber || '').replace(/[^0-9]/g, '');
+                    if (cleanPhone && cleanPhone !== "YOUR_WHATSAPP_NUMBER") {
+                        const encodedMsg = encodeURIComponent(SHOP_DETAILS.whatsappPredefinedMessage || "Hello!");
+                        waBtn.href = `https://wa.me/${cleanPhone}?text=${encodedMsg}`;
+                    } else {
+                        disableButton(waBtn, "WhatsApp Contact Unavailable");
+                    }
+                }
+
+                // 4. Render Instagram Button
+                const instaBtn = document.getElementById('btn-instagram');
+                if (instaBtn) {
+                    if (isValidUrl(SHOP_DETAILS.instagramUrl) && !SHOP_DETAILS.instagramUrl.includes("yourshop")) {
+                        instaBtn.href = SHOP_DETAILS.instagramUrl;
+                    } else if (isValidUrl(SHOP_DETAILS.instagramUrl)) {
+                        // Demo URL support for default display
+                        instaBtn.href = SHOP_DETAILS.instagramUrl;
+                    } else {
+                        disableButton(instaBtn, "Instagram Profile Unavailable");
+                    }
+                }
+
+                // 5. Render Google Review Button
+                const googleBtn = document.getElementById('btn-google');
+                if (googleBtn) {
+                    if (isValidUrl(SHOP_DETAILS.googleReviewUrl) && SHOP_DETAILS.googleReviewUrl !== "YOUR_GOOGLE_REVIEW_LINK") {
+                        googleBtn.href = SHOP_DETAILS.googleReviewUrl;
+                    } else {
+                        // Safe fallback action if review link is not customized yet
+                        googleBtn.addEventListener('click', (e) => {
+                            if (SHOP_DETAILS.googleReviewUrl === "YOUR_GOOGLE_REVIEW_LINK" || !isValidUrl(SHOP_DETAILS.googleReviewUrl)) {
+                                e.preventDefault();
+                                alert("Google Review link is currently being updated by the store owner.");
+                            }
+                        });
+                    }
+                }
+
+                // 6. Render Contact Details Section
+                const phoneLink = document.getElementById('info-phone-link');
+                if (phoneLink) {
+                    phoneLink.textContent = SHOP_DETAILS.phoneDisplay || SHOP_DETAILS.whatsappNumber || "Contact Shop";
+                    const telNum = (SHOP_DETAILS.whatsappNumber || '').replace(/[^0-9+]/g, '');
+                    phoneLink.href = telNum ? `tel:${telNum}` : '#';
+                }
+
+                const addressElem = document.getElementById('info-address');
+                if (addressElem) addressElem.textContent = SHOP_DETAILS.address || "Address available on request";
+
+                const hoursElem = document.getElementById('info-hours');
+                if (hoursElem) hoursElem.textContent = SHOP_DETAILS.businessHours || "Open Daily";
+
+            } catch (error) {
+                console.error("ShopConnect Initialization Error:", error);
+            }
+        }
+
+        /**
+         * UTILITY FUNCTIONS
+         */
+        function getInitials(name) {
+            if (!name) return "SC";
+            return name
+                .split(' ')
+                .map(word => word[0])
+                .join('')
+                .toUpperCase()
+                .substring(0, 2);
+        }
+
+        function isValidUrl(string) {
+            try {
+                const url = new URL(string);
+                return url.protocol === "http:" || url.protocol === "https:";
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function disableButton(btnElement, subtitleText) {
+            if (!btnElement) return;
+            btnElement.classList.add('disabled');
+            btnElement.removeAttribute('href');
+            btnElement.setAttribute('aria-disabled', 'true');
+            const subTitle = btnElement.querySelector('.cta-subtitle');
+            if (subTitle) subTitle.textContent = subtitleText;
+        }
+    </script>
+</body>
+</html>
